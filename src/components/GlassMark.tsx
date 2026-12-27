@@ -83,7 +83,7 @@ export function PhoneFrame({
           alt={alt}
           loading={loading}
           decoding="async"
-          className="block w-full h-auto object-contain select-none"
+          className="phone-screen-img block w-full h-auto object-contain select-none"
           draggable={false}
         />
       </div>
