@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#E9ECF2" id="theme-color-meta" />
+    <title>GlassVault — Free, Ad-Free Liquid Glass Storage Manager for Android</title>
+    <meta
+      name="description"
+      content="A free, ad-free, offline-first Android local storage and file manager crafted with an iOS-inspired Liquid Glass aesthetic."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('glassvault-theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#E9ECF2');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
